@@ -1,0 +1,31 @@
+base_directory: "./"
+
+data_processing:
+  raw_data_dir: "data/raw"
+
+  training_data:
+    base_path: "data/training_data/{month_year}"
+
+  output:
+    base_path_template: "data/output/{month_year}"
+
+  merged_output:
+    base_path: "data/merged_output/"
+
+  accuracy:
+    base_path_template: "data/accuracy/"
+
+  forecast_result:
+    base_path_template: "data/forecast_result/"
+
+# Product category configuration
+# Products are split into two parallel forecast streams based on their category
+product_categories:
+  order_based: ["Electronics"]       # Forecasted using order demand patterns
+  shipment_based: ["Industrial"]     # Forecasted using shipment-based patterns
+
+# AWS S3 configuration
+s3:
+  bucket_name: ${S3_BUCKET_NAME}
+  base_path: "s3://${S3_BUCKET_NAME}"
+  training_data_path: "data/training_data"
